@@ -1,0 +1,25 @@
+[project]
+name = "guardian"
+version = "1.1.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+guardian-host = "guardian.native_host:main"
+guardian-sync = "guardian.sync_cli:main"
+guardian-audit = "guardian.audit:main"
+guardian-tools = "guardian.tools_cli:main"
+guardian-plan = "guardian.breach_plan:main"
+guardian-family = "guardian.family_summary:main"
+guardian-dataset = "guardian.dataset_tools:main"
+guardian-dns = "guardian.dns_export:main"
+
+[tool.setuptools]
+packages = ["guardian"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
