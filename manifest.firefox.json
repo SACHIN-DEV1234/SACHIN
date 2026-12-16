@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Guardian",
+  "version": "0.6.0",
+  "description": "Warns you before opening known phishing and malicious sites.",
+  "permissions": ["webNavigation", "tabs", "storage", "nativeMessaging", "management"],
+  "background": { "scripts": ["background.js"] },
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["content-password.js"],
+      "run_at": "document_idle", "all_frames": false }
+  ],
+  "action": { "default_title": "Guardian" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "browser_specific_settings": {
+    "gecko": { "id": "guardian@example.com", "strict_min_version": "121.0" }
+  }
+}

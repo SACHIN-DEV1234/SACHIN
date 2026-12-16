@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guardian: extension audit</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #000; color: #e5e7eb; font-family: Arial, sans-serif; }
+    main { max-width: 900px; margin: 0 auto; padding: 28px; }
+    h1 { color: #00e0ff; font-size: 22px; margin: 0 0 6px; }
+    p.note { color: #9ca3af; line-height: 1.5; }
+    .card { background: #0b0f14; border: 1px solid #1f2937; border-radius: 10px;
+            padding: 12px 14px; margin-top: 12px; }
+    .name { font-weight: bold; }
+    .off { color: #9ca3af; font-weight: normal; }
+    .reason { color: #facc15; margin: 4px 0 0 16px; }
+    .clean { color: #22c55e; }
+    .meta { color: #6b7280; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Extension audit</h1>
+    <p class="note">Lists the extensions in this browser and the permissions each one asks for.
+      A permission is not proof of misuse. It shows what the extension could do. Remove any you
+      don't recognize or no longer need. Nothing here is sent anywhere.</p>
+    <div id="list"></div>
+  </main>
+  <script src="lib/scan.js"></script>
+  <script src="extension-audit.js"></script>
+</body>
+</html>

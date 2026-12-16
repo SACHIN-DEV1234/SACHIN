@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guardian dashboard</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000; --panel: #0b0f14; --line: #1f2937;
+      --text: #e5e7eb; --muted: #9ca3af;
+      --cyan: #00e0ff; --red: #ff3b5c; --yellow: #facc15; --green: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text);
+           font-family: Arial, Helvetica, sans-serif; }
+    header { display: flex; justify-content: space-between; align-items: center;
+             flex-wrap: wrap; gap: 12px; padding: 20px 28px;
+             border-bottom: 1px solid var(--line); }
+    h1 { margin: 0; font-size: 22px; color: var(--cyan); }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px 28px; }
+    h2 { margin: 0 0 14px; font-size: 16px; color: var(--yellow); }
+    section, .card { background: var(--panel); border: 1px solid var(--line);
+                     border-radius: 12px; padding: 18px; }
+    section { margin-bottom: 24px; }
+    .cards { display: grid; gap: 16px; margin-bottom: 24px;
+             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .label { color: var(--muted); font-size: 13px; }
+    .value { font-size: 30px; font-weight: bold; margin-top: 6px; }
+    .card.alert .value { color: var(--red); }
+    .card.ok .value { color: var(--cyan); }
+    .badge { padding: 4px 12px; border-radius: 999px; font-size: 13px; border: 1px solid; }
+    .on { color: var(--green); border-color: var(--green); }
+    .off { color: var(--muted); border-color: var(--line); }
+    .bad { color: var(--red); border-color: var(--red); }
+    .row { display: flex; justify-content: space-between; align-items: center;
+           flex-wrap: wrap; gap: 16px; }
+    .note { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 6px 0 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: normal; }
+    td.domain { color: var(--cyan); word-break: break-all; }
+    .empty { color: var(--muted); padding: 12px 0; }
+    button { font: inherit; font-weight: bold; padding: 10px 18px; border: 0;
+             border-radius: 8px; cursor: pointer; background: var(--cyan); color: #000; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    ol { line-height: 1.7; padding-left: 20px; margin: 0; }
+    #msg { color: var(--muted); font-size: 13px; min-height: 18px; margin-top: 10px; }
+    a { color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Guardian</h1>
+    <span id="backend" class="badge off">Checking</span>
+  </header>
+
+  <main>
+    <div class="cards">
+      <div class="card alert">
+        <div class="label">Blocked in last 24 hours</div>
+        <div class="value" id="blocked24">-</div>
+      </div>
+      <div class="card ok">
+        <div class="label">Known bad domains</div>
+        <div class="value" id="entries">-</div>
+      </div>
+      <div class="card">
+        <div class="label">Firewall blocking</div>
+        <div class="value" id="fwState">-</div>
+      </div>
+    </div>
+
+    <section>
+      <div class="row">
+        <div>
+          <h2>Firewall blocking</h2>
+          <p class="note" id="fwNote">
+            Blocks the addresses of known-bad sites for everything on this computer,
+            not only the browser. Off by default. Turning it off takes 15 minutes.
+          </p>
+        </div>
+        <button id="toggle" disabled>Loading</button>
+      </div>
+      <div id="msg"></div>
+    </section>
+
+    <section>
+      <h2>Recent events</h2>
+      <table>
+        <thead>
+          <tr><th>Time (UTC)</th><th>Domain</th><th>Category</th><th>Action</th></tr>
+        </thead>
+        <tbody id="events"></tbody>
+      </table>
+      <div class="empty" id="noEvents" hidden>
+        No events yet. Blocked sites will appear here.
+      </div>
+    </section>
+
+    <section>
+      <h2>If you think you've been compromised</h2>
+      <ol>
+        <li>Disconnect from the network if the activity is ongoing.</li>
+        <li>Change the password for the affected account from a device you trust.</li>
+        <li>Turn on two-factor authentication for every important account.</li>
+        <li>Sign out all other sessions in the account's security settings.</li>
+        <li>Check the account for changes you didn't make, such as forwarding rules or new devices.</li>
+        <li>Run a full malware scan and avoid opening files from unknown sources.</li>
+      </ol>
+      <p class="note">
+        Guardian can't remove malware or undo changes already made. For a business,
+        involve your IT or security team now. <a href="help/index.html">Read the help topics</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Other tools</h2>
+      <p class="note">
+        <a href="linkcheck.html">Check links in a message</a> ·
+        <a href="extension-audit.html">Audit my extensions</a> ·
+        <a href="options.html">Settings</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
